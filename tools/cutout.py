@@ -40,7 +40,7 @@ LOGO_BOXES = {
     "yoshimitsu": [(0.0, 0.0, 0.12, 0.25)],
 }
 # Per-image model choice (fallbacks tried if the first result is poor).
-MODELS = ["isnet-general-use", "u2net", "u2net_human_seg"]
+MODELS = os.environ.get("CUT_MODELS", "isnet-general-use").split(",")
 _sessions = {}
 
 def session(name):

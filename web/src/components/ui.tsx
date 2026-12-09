@@ -67,7 +67,10 @@ export function RequireAuth({ children, role = "player" }: { children: React.Rea
     router.replace(`${loginPath}?next=${encodeURIComponent(path || "/")}&gate=1`);
   }, [ready, ok, role, router, path]);
 
-  if (!ready || !ok) {
+  if (!ready) {
+    return <div className="flex min-h-[70vh] items-center justify-center pt-20"><Spinner label="Checking session" /></div>;
+  }
+  if (!ok) {
     return (
       <div className="flex min-h-[70vh] items-center justify-center px-4 pt-20">
         <div className="panel max-w-md p-8 text-center">
