@@ -1,0 +1,21 @@
+# deps / builds
+node_modules/
+.next/
+out/
+build/
+*.tsbuildinfo
+# env & secrets
+.env
+.env*
+*.pem
+.vercel/
+# local tooling / caches / tests
+.venv/
+_cache/
+_test/
+web/test-results/
+web/playwright-report/
+# original source images (kept local; only optimized webp cut-outs are committed)
+IMAGES/
+.DS_Store
+Thumbs.db
