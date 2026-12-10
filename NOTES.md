@@ -15,6 +15,12 @@
 - Official "TEKKEN 8" wordmarks in source images are masked out during cut-out; no logos are used on the site.
 - Original IMAGES/ are git-ignored (official art, kept local); only optimized webp cut-outs are committed.
 - Charts and stats are deterministic demo values (seeded by character id) so they are stable between builds.
+- King cut-out: rembg failed on the busy arena background; used OpenCV GrabCut seeded from the isnet mask, plus manual masking of arena light bars. Still the weakest cut-out.
+- Only the isnet-general-use model was used (u2net fallbacks skipped: 350 MB more download on a slow link).
+- Character images use `unoptimized` next/image (already optimized webp; avoids Vercel image-optimizer quota).
+- npm audit: postcss pinned via package.json `overrides` instead of a breaking Next 16 upgrade.
+- 3D fighter + sparks mount after window load + idle; mobile (coarse pointer, <768 px) uses the 2D fighter.
+- GitHub repo uses SHA-256 object format, so the local repo was initialised with `--object-format=sha256`.
 - King/Law/Claudio/Xiaoyu move names + clip counts copied read-only from E:\FYP_Tekken\...\share\<id>\class_list.csv.
 
 ## Image mapping (IMAGES file -> character id)

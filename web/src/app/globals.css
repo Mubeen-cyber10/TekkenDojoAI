@@ -6,7 +6,7 @@
   --color-ash: #26221f;
   --color-ash-2: #36302c;
   --color-crimson: #b3122e;
-  --color-crimson-hi: #e23a52;
+  --color-crimson-hi: #f0566c;
   --color-blood: #6e0a19;
   --color-ember: #f07a2a;
   --color-ember-dk: #c2501b;
@@ -54,6 +54,7 @@ body::after {
   60% { transform: translate(-2%, -1%); } 80% { transform: translate(3%, 3%); } 100% { transform: translate(0, 0); }
 }
 
+@layer components {
 .font-display { font-family: var(--font-display); letter-spacing: 0.02em; text-transform: uppercase; font-weight: 400; }
 .font-cond { font-family: var(--font-cond); }
 h1, h2, h3 { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.02em; font-weight: 400; line-height: 1.02; }
@@ -141,6 +142,8 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 .skip-link:focus { left: 8px; }
 
 .text-shadow-hard { text-shadow: 0 2px 0 rgba(0,0,0,.6), 0 0 24px rgba(179,18,46,.25); }
+
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }

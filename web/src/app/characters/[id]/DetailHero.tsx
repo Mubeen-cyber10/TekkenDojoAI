@@ -31,7 +31,7 @@ export default function DetailHero({ c }: { c: Character }) {
 
   return (
     <section className="relative min-h-[92svh] overflow-hidden pt-16">
-      <div ref={back} className="absolute inset-0" aria-hidden="true">
+      <div ref={back} className="absolute inset-0 will-change-transform" aria-hidden="true">
         <div className="absolute inset-0" style={{ background: `radial-gradient(60% 50% at 62% 55%, ${c.accent}38, transparent 70%), linear-gradient(180deg,#0b0a0a,#151211 60%,#0b0a0a)` }} />
         {/* spotlights */}
         <div className="absolute -top-20 left-[55%] h-[120%] w-[38%] origin-top -translate-x-1/2 rotate-[8deg] bg-gradient-to-b from-bone/10 to-transparent blur-2xl" />
@@ -58,11 +58,11 @@ export default function DetailHero({ c }: { c: Character }) {
             <Link href={`/counter-strategy?opponent=${c.id}`} className="btn btn-ghost">How to beat {c.name.split(" ")[0]}</Link>
           </div>
         </div>
-        <div ref={mid} className="order-1 h-[56vh] min-h-[360px] lg:order-2 lg:h-[84vh]">
+        <div ref={mid} className="will-change-transform order-1 h-[56vh] min-h-[360px] lg:order-2 lg:h-[84vh]">
           <CharacterArt c={c} variant="full" priority />
         </div>
       </div>
-      <div ref={front} className="pointer-events-none absolute inset-0" aria-hidden="true"><Sparks id={`sp-${c.id}`} density={28} /></div>
+      <div ref={front} className="pointer-events-none absolute inset-0 will-change-transform" aria-hidden="true"><Sparks id={`sp-${c.id}`} density={28} /></div>
       <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-ink" aria-hidden="true" />
     </section>
   );

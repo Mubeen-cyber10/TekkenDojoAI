@@ -62,8 +62,8 @@ function Upload() {
             <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#f07a2a" strokeWidth="1.6" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" /></svg>
             <p className="mt-3 font-display text-2xl">Drop your clip here</p>
             <p id="drop-help" className="mt-1 text-muted">or click to browse. MP4, WebM or MOV, max 2 minutes, max {MAX_MB} MB.</p>
-            <input ref={input} type="file" accept={OK_TYPES.join(",")} className="sr-only" aria-label="Choose video file" onChange={(e) => accept(e.target.files?.[0])} />
           </div>
+          <input ref={input} type="file" tabIndex={-1} accept={OK_TYPES.join(",")} className="sr-only" aria-label="Choose video file" onChange={(e) => accept(e.target.files?.[0])} />
           {err && <p role="alert" className="err mt-3">{err}</p>}
           {file && (
             <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border border-white/10 bg-ink p-3 font-cond">

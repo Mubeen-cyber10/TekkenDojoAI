@@ -58,5 +58,5 @@ function Form() {
 }
 
 export default function CounterStrategyPage() {
-  return <RequireAuth><Suspense><Form /></Suspense></RequireAuth>;
+  return <RequireAuth><Suspense fallback={<div className="min-h-[100svh]" aria-hidden="true" />}><Form /></Suspense></RequireAuth>;
 }

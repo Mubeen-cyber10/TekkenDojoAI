@@ -101,8 +101,7 @@ test.describe("flows", () => {
       await page.waitForURL(`**/characters/${id}`);
       const img = page.locator(`img[data-character="${id}"]`).first();
       await expect(img).toBeVisible();
-      const ok = await img.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0);
-      expect(ok, `${id} image loaded`).toBe(true);
+      await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0), { message: `${id} image loaded`, timeout: 15_000 }).toBe(true);
     }
   });
 
@@ -113,7 +112,7 @@ test.describe("flows", () => {
     await page.keyboard.press("ArrowRight");
     await page.keyboard.press("ArrowRight");
     await page.keyboard.press("Enter");
-    await page.waitForURL("**/characters/claudio");
+    await page.waitForURL("**/characters/steve-fox");
   });
 
   const DEV_FORMS: { path: string; fill: (p: import("@playwright/test").Page) => Promise<void> }[] = [

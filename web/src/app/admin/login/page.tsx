@@ -8,7 +8,7 @@ export default function AdminLoginPage() {
   return (
     <>
       <div className="absolute left-4 top-4 z-50 md:left-6"><Link href="/" className="font-cond text-sm font-bold uppercase tracking-widest text-muted hover:text-ember">← Back to site</Link></div>
-      <Suspense><LoginForm admin /></Suspense>
+      <Suspense fallback={<div className="min-h-[100svh]" aria-hidden="true" />}><LoginForm admin /></Suspense>
     </>
   );
 }

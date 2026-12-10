@@ -23,6 +23,7 @@ for (const p of PAGES) {
     expect(broken, "broken images").toEqual([]);
 
     await page.screenshot({ path: `../_test/screenshots/${info.project.name}/${p.name}.png`, fullPage: true });
-    expect(errors, "console/network errors").toEqual([]);
+    const real = p.name === "26-404" ? errors.filter((e) => !e.includes("status of 404")) : errors;
+    expect(real, "console/network errors").toEqual([]);
   });
 }

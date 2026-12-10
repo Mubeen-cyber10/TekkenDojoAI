@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import Particles, { ParticlesProvider } from "@tsparticles/react";
 import { loadSlim } from "@tsparticles/slim";
 import type { Engine, ISourceOptions } from "@tsparticles/engine";
+import { afterIdle } from "@/lib/idle";
 
 // must be a stable reference across the app
 const init = async (engine: Engine) => { await loadSlim(engine); };
@@ -12,7 +13,7 @@ export default function Sparks({ id = "sparks", density = 40 }: { id?: string; d
   const [ready, setReady] = useState(false);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    setReady(true);
+    return afterIdle(() => setReady(true), 3000);
   }, []);
   const options = useMemo<ISourceOptions>(() => ({
     fullScreen: { enable: false },

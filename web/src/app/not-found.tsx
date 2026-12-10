@@ -7,7 +7,7 @@ export default function NotFound() {
       <ArenaBackground />
       <div className="relative text-center">
         <p className="font-display text-[clamp(7rem,24vw,16rem)] leading-none text-crimson-hi text-shadow-hard">404</p>
-        <p className="font-display -mt-2 text-4xl md:text-6xl">K.O. Page not found</p>
+        <h1 className="-mt-2 text-4xl md:text-6xl">K.O. Page not found</h1>
         <p className="mx-auto mt-3 max-w-md text-muted">This page took a hit and didn&apos;t get back up. Check the link or head back to the dojo.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link href="/" className="btn btn-primary">Continue? Back home</Link>

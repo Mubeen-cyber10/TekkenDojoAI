@@ -2,6 +2,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import FighterIdle from "../FighterIdle";
+import { afterIdle } from "@/lib/idle";
 import type { FighterAction } from "./Fighter3D";
 
 const Fighter3D = dynamic(() => import("./Fighter3D"), {
@@ -22,8 +23,11 @@ export default function FighterStage(props: { action?: FighterAction; onImpact?:
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const lowEnd = (navigator.hardwareConcurrency || 8) <= 2;
-    const ok = canUseWebGL() && !reduce && (!lowEnd || props.force3D);
-    setMode(ok ? "3d" : "2d");
+    const mobile = window.matchMedia("(max-width: 767px)").matches && window.matchMedia("(pointer: coarse)").matches;
+    const ok = canUseWebGL() && !reduce && !mobile && (!lowEnd || props.force3D);
+    if (!ok) { setMode("2d"); return; }
+    setMode("2d"); // show the light 2D fighter first, upgrade to 3D once idle
+    return afterIdle(() => setMode("3d"));
   }, [props.force3D]);
 
   useEffect(() => {

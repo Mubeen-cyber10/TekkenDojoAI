@@ -27,7 +27,7 @@ function Card({ c, selected, onSelect, onOpen, idx }: { c: Character; selected: 
     <motion.li initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: idx * 0.035, duration: 0.4 }} style={{ perspective: 900 }}>
       <button
         ref={ref} type="button" data-card={c.id} data-index={idx}
-        aria-label={`${c.name}, ${c.archetype}, ${c.difficulty}`} aria-pressed={selected}
+        aria-pressed={selected}
         onFocus={onSelect} onMouseEnter={onSelect} onClick={onOpen}
         onPointerMove={onMove} onPointerLeave={() => setTilt({ x: 0, y: 0 })}
         className={`group relative block aspect-[3/4] w-full overflow-hidden bg-char text-left outline-none transition-[box-shadow,transform] duration-200 ${selected ? "ring-2 ring-ember shadow-[0_0_0_4px_rgba(179,18,46,.35),0_20px_50px_rgba(0,0,0,.6)]" : "ring-1 ring-white/10"}`}
@@ -42,7 +42,7 @@ function Card({ c, selected, onSelect, onOpen, idx }: { c: Character; selected: 
         <span aria-hidden="true" className={`absolute -inset-y-4 -left-1/2 w-1/3 rotate-[20deg] bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-500 ${selected ? "translate-x-[420%]" : "-translate-x-full"}`} />
         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/85 to-transparent px-3 pb-3 pt-12">
           <p className="font-display text-xl leading-none md:text-2xl">{c.name}</p>
-          <p className="mt-1 font-cond text-xs font-bold uppercase tracking-widest text-ember md:text-sm">{c.archetype}</p>
+          <p className="mt-1 font-cond text-xs font-bold uppercase tracking-widest text-ember md:text-sm">{c.archetype}<span className="sr-only">, {c.difficulty}</span></p>
         </div>
         <DemoBadge label="Demo stats" className="absolute right-2 top-2 !text-[10px]" />
         {selected && (

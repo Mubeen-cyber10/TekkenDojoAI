@@ -175,14 +175,14 @@ export default function Fighter3D({
   const sa = startAt ?? localStart;
   const dpr = useMemo<[number, number]>(() => [1, typeof window !== "undefined" && window.innerWidth < 768 ? 1.25 : 1.75], []);
   return (
-    <Canvas shadows dpr={dpr} camera={{ position: [0, 1.25, 3.3], fov: 38 }} gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+    <Canvas dpr={dpr} camera={{ position: [0, 1.25, 3.3], fov: 38 }} gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       onCreated={({ gl, clock }) => { gl.setClearColor(0x000000, 0); sa.current = clock.getElapsedTime(); }}>
       <ambientLight intensity={0.25} />
-      <spotLight position={[2.5, 5, 3]} angle={0.45} penumbra={0.7} intensity={60} color="#ffd9b0" castShadow />
+      <spotLight position={[2.5, 5, 3]} angle={0.45} penumbra={0.7} intensity={60} color="#ffd9b0" />
       <pointLight position={[-2.2, 1.6, -1.6]} intensity={14} color="#e2203f" />
       <pointLight position={[2, 0.6, -2]} intensity={8} color="#f07a2a" />
       <Fighter action={action} onImpact={onImpact} startAt={sa} />
-      <ContactShadows position={[0, 0.001, 0]} opacity={0.75} scale={4} blur={2.4} far={2} />
+      <ContactShadows position={[0, 0.001, 0]} opacity={0.75} scale={4} blur={2.4} far={2} resolution={256} frames={Infinity} />
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow>
         <circleGeometry args={[2.2, 48]} />
         <meshStandardMaterial color="#141110" roughness={0.95} transparent opacity={0.9} />

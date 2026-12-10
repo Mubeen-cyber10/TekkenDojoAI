@@ -74,7 +74,7 @@ export default function Chat() {
         {(Object.keys(TIER_STYLE) as Tier[]).map((t) => <span key={t} className={`border px-2 py-0.5 font-cond font-bold uppercase tracking-widest ${TIER_STYLE[t]}`}>{t}</span>)}
       </div>
 
-      <div className="panel mt-5 flex-1 overflow-y-auto p-4 md:p-6" style={{ maxHeight: "58vh", minHeight: 320 }} role="log" aria-live="polite" aria-label="Conversation">
+      <div className="panel mt-5 flex-1 overflow-y-auto p-4 md:p-6" style={{ maxHeight: "58vh", minHeight: 320 }} role="log" aria-live="polite" aria-label="Conversation" tabIndex={0}>
         <ul className="space-y-4">
           {msgs.map((m) => (
             <motion.li key={m.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className={`flex ${m.from === "user" ? "justify-end" : "justify-start"}`}>

@@ -47,6 +47,7 @@ export default function CharacterArt({
         width={dims.w}
         height={dims.h}
         priority={priority}
+        unoptimized
         sizes={variant === "full" ? "(max-width: 768px) 90vw, 45vw" : variant === "thumb" ? "80px" : "(max-width: 768px) 50vw, 20vw"}
         className={`relative h-full w-full ${variant === "full" ? "object-contain object-bottom" : "object-cover object-top"}`}
         style={{ filter: rim }}
