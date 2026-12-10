@@ -8,7 +8,7 @@ Resume point for an interrupted run: read the last unchecked item.
 - [x] Pushed to GitHub `main`: https://github.com/Mubeen-cyber10/TekkenDojoAI
 - [x] `npm run build` ✓, `tsc` ✓, `eslint` ✓, `npm audit` 0 vulnerabilities
 - [x] Playwright: 26 pages × (1440, 390) + gating/login/shatter/select/under-dev/security-header flows + axe: 97 passed, 0 failed
-- [ ] Vercel production deploy: blocked (CLI not logged in; anonymous temporary deploy not permitted). Run DEPLOY_STEPS.md, then re-run Playwright with BASE_URL=<live url>
+- [x] Vercel production deploy: https://tekkendojoai.vercel.app (verified with Playwright, see DEPLOY.md)
 - [ ] Lighthouse performance score: Lighthouse could not record a trace on this machine (NO_NAVSTART on Chrome 1255 / system Chrome). Accessibility, Best Practices, SEO = 100 on every page tested. Run PageSpeed Insights on the live URL after deploy.
 
 ## Test results (local production build)
