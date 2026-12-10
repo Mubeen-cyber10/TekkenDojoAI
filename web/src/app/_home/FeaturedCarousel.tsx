@@ -12,7 +12,7 @@ export default function FeaturedCarousel() {
   const scroll = (dir: number) => track.current?.scrollBy({ left: dir * track.current.clientWidth * 0.8, behavior: "smooth" });
   return (
     <div className="relative mt-8">
-      <div className="absolute -top-14 right-0 hidden gap-2 md:flex">
+      <div className="mb-3 hidden justify-end gap-2 md:flex">
         <button className="btn btn-ghost !px-4" aria-label="Previous fighters" onClick={() => scroll(-1)}>←</button>
         <button className="btn btn-ghost !px-4" aria-label="Next fighters" onClick={() => scroll(1)}>→</button>
       </div>
